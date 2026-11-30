@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b24">
+<title>New Year 2027 — Праздничный портал</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#090b24;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+#app{position:relative;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 20% 5%,#7738c9 0,transparent 45%),radial-gradient(ellipse at 90% 30%,#087eae 0,transparent 45%),radial-gradient(ellipse at 50% 100%,#b52e83 0,transparent 55%),#090b24}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px max(16px,calc((100% - 1050px)/2));background:#11132bef;border-bottom:1px solid #ffffff20;backdrop-filter:blur(15px)}
+.logo{font-weight:900;letter-spacing:.15em;font-size:14px}.logo span{color:#e5a5ff}.navlinks{display:flex;gap:5px}.navlinks button{border:0;border-radius:9px;padding:9px 11px;background:#ffffff0b;color:#e6ddff;cursor:pointer;font-size:12px}
+main{position:relative;z-index:2;max-width:1050px;margin:auto}.hero,.section{padding:65px 18px;text-align:center}.hero{padding-top:75px}.pill{display:inline-block;border:1px solid #ffffff30;background:#ffffff18;border-radius:30px;padding:10px 16px;font-size:11px;letter-spacing:.2em}
+.year{font-size:clamp(76px,16vw,145px);line-height:1;font-weight:1000;letter-spacing:-.07em;margin:28px 0 10px;background:linear-gradient(110deg,#fff,#a9d8ff,#f7a8ef);background-clip:text;-webkit-background-clip:text;color:transparent}
+h1{font-size:clamp(28px,6vw,48px);margin:8px 0;font-weight:900}h2{font-size:clamp(28px,5vw,38px);margin:12px 0}.muted{color:#d6d3f7}.eyebrow{font-size:11px;letter-spacing:.22em;color:#d2baff}
+.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:650px;margin:18px auto 0}
+.timebox{padding:17px 8px;border:1px solid #ffffff35;border-radius:17px;background:#ffffff1c;backdrop-filter:blur(12px);box-shadow:0 10px 40px #0003}
+.timebox strong{display:block;font-size:clamp(29px,7vw,54px);font-weight:900;font-variant-numeric:tabular-nums}.timebox small{font-size:10px;letter-spacing:.15em;color:#d6ceff}
+.cta{border:0;border-radius:30px;padding:15px 25px;margin-top:27px;color:white;font-weight:800;font-size:14px;cursor:pointer;background:linear-gradient(100deg,#a855f7,#ec4899,#f59e0b);box-shadow:0 8px 35px #c34aff66}
+.tree-wrap{position:relative;width:260px;height:340px;margin:28px auto 0}.tree{position:absolute;inset:0;display:flex;align-items:center;flex-direction:column;padding-top:10px}.star{font-size:42px}.tier{font-size:105px;line-height:.67;color:#24a363;text-shadow:0 0 25px #23ff9b55}.trunk{font-size:45px;margin-top:2px}
+.bauble{position:absolute;border:0;background:transparent;font-size:25px;cursor:pointer;filter:drop-shadow(0 0 8px white)}.b1{left:36%;top:32%}.b2{left:60%;top:45%}.b3{left:27%;top:57%}.b4{left:65%;top:68%}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:430px;margin:28px auto}.gift{border:1px solid #ffffff30;border-radius:18px;padding:18px 8px;background:#ffffff16;font-size:48px;cursor:pointer;transition:.2s}.gift:hover{filter:brightness(1.5);transform:translateY(-5px)}.gift.opened{background:#8c49c555;border-color:#e4b7ff}
+.result{max-width:520px;margin:22px auto 0;padding:22px;border:1px solid #ffffff35;border-radius:18px;background:#ffffff19}.hidden{display:none}
+footer{padding:35px 15px 45px;text-align:center;color:#aaa5d1;font-size:11px;letter-spacing:.2em;border-top:1px solid #ffffff20}
+button:active{transform:scale(.96)}
+@media(max-width:420px){nav{padding:12px 10px}.navlinks button{padding:8px 7px;font-size:11px}.hero,.section{padding-left:13px;padding-right:13px}.timer{gap:6px}.timebox{padding:13px 3px}.timebox small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="snow"></canvas>
+<nav><div class="logo">✦ NY <span>2027</span></div><div class="navlinks"><button data-go="home">Главная</button><button data-go="tree">Ёлка</button><button data-go="gifts">Подарки</button></div></nav>
+<main>
+<section class="hero" id="home">
+ <div class="pill">✨ THE MAGIC IS COMING ✨</div>
+ <div class="year">2027</div>
+ <h1>С Новым годом!</h1>
+ <p class="muted">Новый год. Новые мечты. Новая история.</p>
+ <div class="eyebrow" style="margin-top:42px">ДО ПРАЗДНИКА ОСТАЛОСЬ</div>
+ <div class="timer">
+  <div class="timebox"><strong id="days">00</strong><small>ДНЕЙ</small></div>
+  <div class="timebox"><strong id="hours">00</strong><small>ЧАСОВ</small></div>
+  <div class="timebox"><strong id="minutes">00</strong><small>МИНУТ</small></div>
+  <div class="timebox"><strong id="seconds">00</strong><small>СЕКУНД</small></div>
+ </div>
+ <button class="cta" data-go="gifts">🎁 Открыть подарок</button>
+ <div style="font-size:58px;margin-top:35px">❄️ 🎄 ✨</div>
+</section>
+<section class="section" id="tree" style="border-top:1px solid #ffffff20">
+ <div class="eyebrow">01 / НОВОГОДНЕЕ ЧУДО</div><h2>Наша ёлка</h2><p class="muted">Нажимай на игрушки и украшай её!</p>
+ <div class="tree-wrap">
+  <div class="tree"><div class="star">⭐</div><div class="tier">▲</div><div class="tier">▲</div><div class="tier">▲</div><div class="trunk">🪵</div></div>
+  <button class="bauble b1" data-msg="Красный шар — любовь ❤️">🔴</button><button class="bauble b2" data-msg="Синий шар — удача 💙">🔵</button><button class="bauble b3" data-msg="Золотой шар — богатство 💰">🟡</button><button class="bauble b4" data-msg="Фиолетовый шар — исполнение мечты 💜">🟣</button>
+ </div>
+ <p id="tree-msg" class="muted">Выбери украшение ✨</p>
+ <button class="cta" id="lights">💡 Включить гирлянду</button><p id="light-status" class="muted" style="font-size:12px">Гирлянда выключена</p>
+</section>
+<section class="section" id="gifts" style="border-top:1px solid #ffffff20">
+ <div class="eyebrow">02 / СЕКРЕТНЫЙ СЮРПРИЗ</div><h2>Твой подарок</h2><p class="muted">Выбери одну коробку. Внутри — предсказание на 2027 год.</p>
+ <div class="gifts"><button class="gift">🎁</button><button class="gift">🎀</button><button class="gift">🎁</button></div>
+ <div id="prediction" class="result hidden"><div style="font-size:32px">✨</div><strong id="prediction-text" style="font-size:18px"></strong><br><button id="again" style="margin-top:15px;background:none;border:0;color:#e8caff;text-decoration:underline;cursor:pointer">Получить другое предсказание</button></div>
+</section>
+<section class="section" style="border-top:1px solid #ffffff20">
+ <div style="font-size:48px">🎆</div><h2>Время чудес!</h2><p class="muted">Пусть 2027 год принесёт счастье, любовь и исполнение желаний.</p>
+ <button class="cta" id="fireworks">🎇 Запустить фейерверк</button>
+</section>
+</main>
+<footer>HAPPY NEW YEAR · 2027</footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.go).scrollIntoView({behavior:'smooth'})));
+const target=new Date(2027,0,1,0,0,0).getTime();
+function tick(){let t=Math.max(0,target-Date.now());let d=Math.floor(t/86400000);t%=86400000;let h=Math.floor(t/3600000);t%=3600000;let m=Math.floor(t/60000);let s=Math.floor(t%60000/1000);[$('days'),$('hours'),$('minutes'),$('seconds')].forEach((el,i)=>el.textContent=String([d,h,m,s][i]).padStart(2,'0'))}
+tick();setInterval(tick,1000);
+document.querySelectorAll('.bauble').forEach(b=>b.addEventListener('click',()=>{$('tree-msg').textContent=b.dataset.msg}));
+let lights=false;$('lights').addEventListener('click',()=>{lights=!lights;$('light-status').textContent=lights?'✨ Гирлянда сияет!':'Гирлянда выключена';$('lights').textContent=lights?'🌙 Выключить гирлянду':'💡 Включить гирлянду';document.querySelectorAll('.bauble').forEach(b=>b.style.filter=lights?'drop-shadow(0 0 16px white)':'drop-shadow(0 0 8px white)')});
+const wishes=['В 2027 году тебя ждёт неожиданная удача 🍀','Скоро появится возможность, которую нельзя упустить 🚀','Твой год больших побед и достижений 🏆','Впереди новые знакомства и яркие эмоции ❤️','Одна из твоих давних мечт станет реальностью 🌟','Финансовый успех уже на горизонте 💰','Тебя ждёт незабываемое путешествие ✈️','2027 станет годом смелых решений 🔥','В твоей жизни появится много поводов улыбаться 😊'];let last=-1;
+function gift(){let n;do{n=Math.floor(Math.random()*wishes.length)}while(n===last);last=n;$('prediction-text').textContent=wishes[n];$('prediction').classList.remove('hidden');document.querySelectorAll('.gift').forEach(b=>b.classList.remove('opened'))}
+document.querySelectorAll('.gift').forEach(b=>b.addEventListener('click',()=>{b.classList.add('opened');gift()}));$('again').addEventListener('click',gift);
+const canvas=$('snow'),ctx=canvas.getContext('2d');let w=0,h=0,flakes=[],bursts=[];
+function resize(){let r=$('app').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);flakes=Array.from({length:Math.min(110,Math.floor(w/4))},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.5,v:.4+Math.random()*1.3}))}
+resize();new ResizeObserver(resize).observe($('app'));
+function fire(){for(let j=0;j<4;j++){let x=Math.random()*w,y=100+Math.random()*Math.min(h,500),hue=Math.random()*360;for(let i=0;i<35;i++){let a=Math.PI*2*i/35,spd=1+Math.random()*3;bursts.push({x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,life:55,color:`hsl(${hue},100%,70%)`})}}}
+$('fireworks').addEventListener('click',fire);let frame=0;
+function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle='white';flakes.forEach(f=>{ctx.globalAlpha=.5;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=Math.sin(f.y/35)*.3;if(f.y>h){f.y=-5;f.x=Math.random()*w}});ctx.globalAlpha=1;bursts=bursts.filter(p=>p.life>0);bursts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;ctx.globalAlpha=p.life/55;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;if(++frame%500===0)fire();requestAnimationFrame(draw)}
+draw();
+})();
+</script>
+</body></html>
